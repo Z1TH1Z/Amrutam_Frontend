@@ -1,0 +1,259 @@
+.download-app {
+    background-color: var(--color-yellow);
+    background: linear-gradient(135deg, #F5D76E 0%, #E8C547 100%);
+    padding: var(--space-16) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.download-app-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-8);
+    align-items: center;
+}
+
+.download-content {
+    max-width: 420px;
+}
+
+.download-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-3xl);
+    font-weight: var(--fw-bold);
+    color: var(--color-text-dark);
+    line-height: 1.2;
+    margin-bottom: var(--space-4);
+}
+
+.download-description {
+    font-size: var(--fs-base);
+    color: var(--color-text-dark);
+    opacity: 0.9;
+    margin-bottom: var(--space-8);
+}
+
+.download-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+}
+
+.download-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+}
+
+.download-feature-icon {
+    font-size: var(--fs-lg);
+    flex-shrink: 0;
+}
+
+.download-feature-text {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--color-text-dark);
+    line-height: 1.4;
+}
+
+.download-buttons {
+    display: flex;
+    gap: var(--space-4);
+}
+
+.store-button {
+    display: block;
+    transition: transform var(--transition-base);
+}
+
+.store-button:hover {
+    transform: translateY(-3px);
+}
+
+.store-button-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background-color: var(--color-text-dark);
+    color: var(--color-white);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-lg);
+}
+
+.store-icon {
+    font-size: var(--fs-2xl);
+}
+
+.store-text small {
+    display: block;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.store-text strong {
+    display: block;
+    font-size: var(--fs-base);
+}
+
+/* Visual / Phone Section */
+.download-visual {
+    position: relative;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.download-visual-image {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.floating-avatar {
+    position: absolute;
+    z-index: 2;
+}
+
+.avatar-placeholder {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--color-cream);
+    border: 3px solid var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-2xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.avatar-1 {
+    top: 10%;
+    right: 30%;
+}
+
+.avatar-2 {
+    top: 35%;
+    right: 5%;
+}
+
+.avatar-3 {
+    bottom: 25%;
+    right: 8%;
+}
+
+.phone-mockup {
+    position: relative;
+    z-index: 1;
+}
+
+.phone-frame {
+    background-color: var(--color-text-dark);
+    border-radius: 40px;
+    padding: 12px;
+    width: 280px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+.phone-notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 28px;
+    background-color: var(--color-text-dark);
+    border-radius: 0 0 16px 16px;
+    z-index: 10;
+}
+
+.phone-screen {
+    height: 480px;
+    border-radius: 30px;
+    background-color: var(--color-white);
+    border: none;
+    position: relative;
+}
+
+.phone-nav-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: var(--space-3);
+    background-color: var(--color-green-primary);
+    border-radius: 0 0 30px 30px;
+    font-size: var(--fs-lg);
+}
+
+.phone-nav-bar span {
+    opacity: 0.7;
+}
+
+.phone-nav-bar span.active {
+    opacity: 1;
+}
+
+@media (max-width: 968px) {
+    .download-app-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .download-content {
+        max-width: 100%;
+    }
+
+    .download-features {
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .download-buttons {
+        justify-content: center;
+    }
+
+    .download-visual {
+        height: 450px;
+    }
+
+    .avatar-1 {
+        right: 20%;
+    }
+}
+
+@media (max-width: 600px) {
+    .download-features {
+        grid-template-columns: 1fr;
+    }
+
+    .download-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .phone-frame {
+        width: 240px;
+    }
+
+    .phone-screen {
+        height: 400px;
+    }
+
+    .download-visual {
+        height: 400px;
+    }
+
+    .floating-avatar {
+        display: none;
+    }
+}

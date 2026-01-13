@@ -1,0 +1,243 @@
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+    z-index: 1100;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.contact-sidebar {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-xl);
+    z-index: 1200;
+    transition: right var(--transition-slow);
+    overflow-y: auto;
+}
+
+.contact-sidebar.active {
+    right: 0;
+}
+
+.sidebar-close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-gray-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-lg);
+    color: var(--color-text-dark);
+    transition: all var(--transition-base);
+    z-index: 10;
+}
+
+.sidebar-close:hover {
+    background-color: var(--color-green-primary);
+    color: var(--color-white);
+}
+
+.sidebar-header {
+    background: linear-gradient(135deg, var(--color-green-primary) 0%, var(--color-green-light) 100%);
+    padding: var(--space-8);
+    text-align: center;
+}
+
+.sidebar-logo-text {
+    font-family: var(--font-heading);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    color: var(--color-white);
+}
+
+.sidebar-content {
+    padding: var(--space-8);
+}
+
+.sidebar-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    color: var(--color-text-dark);
+    margin-bottom: var(--space-2);
+}
+
+.sidebar-description {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+}
+
+.sidebar-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.sidebar-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.sidebar-form-group label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--color-text-dark);
+}
+
+.sidebar-form-group input,
+.sidebar-form-group textarea {
+    padding: var(--space-3);
+    border: 2px solid var(--color-gray-border);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-sm);
+    transition: border-color var(--transition-base);
+    outline: none;
+    resize: none;
+}
+
+.sidebar-form-group input:focus,
+.sidebar-form-group textarea:focus {
+    border-color: var(--color-green-primary);
+}
+
+.sidebar-submit {
+    width: 100%;
+    margin-top: var(--space-2);
+}
+
+.sidebar-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: var(--space-6) 0;
+}
+
+.sidebar-divider::before,
+.sidebar-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-gray-border);
+}
+
+.sidebar-divider span {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+.sidebar-download {
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.sidebar-download h3 {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+    color: var(--color-text-dark);
+    margin-bottom: var(--space-2);
+}
+
+.sidebar-download p {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+}
+
+.sidebar-app-badges {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+}
+
+.sidebar-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background-color: var(--color-text-dark);
+    color: var(--color-white);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    transition: transform var(--transition-base);
+}
+
+.sidebar-badge:hover {
+    transform: translateY(-2px);
+}
+
+.sidebar-badge span:first-child {
+    font-size: var(--fs-xl);
+}
+
+.sidebar-badge small {
+    display: block;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.sidebar-badge strong {
+    display: block;
+    font-size: var(--fs-xs);
+}
+
+.sidebar-social {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-gray-border);
+}
+
+.social-icon {
+    width: 36px;
+    height: 36px;
+    background-color: var(--color-gray-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-base);
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.social-icon:hover {
+    background-color: var(--color-green-primary);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+    .contact-sidebar {
+        max-width: 100%;
+    }
+
+    .sidebar-app-badges {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sidebar-badge {
+        justify-content: center;
+    }
+}

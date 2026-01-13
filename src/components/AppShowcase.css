@@ -1,0 +1,131 @@
+.app-showcase {
+    background-color: var(--color-cream);
+    padding: var(--space-16) 0;
+}
+
+.showcase-tabs {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-12);
+}
+
+.showcase-tab {
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-full);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    transition: all var(--transition-base);
+    border: 1px solid var(--color-gray-border);
+    background-color: var(--color-white);
+    color: var(--color-text-dark);
+}
+
+.showcase-tab:hover {
+    border-color: var(--color-green-primary);
+    color: var(--color-green-primary);
+}
+
+.showcase-tab.active {
+    background-color: var(--color-green-primary);
+    color: var(--color-white);
+    border-color: var(--color-green-primary);
+}
+
+.showcase-screens {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    max-width: 900px;
+    margin: 0 auto var(--space-10);
+}
+
+.phone-screen-wrapper {
+    text-align: center;
+}
+
+.screen-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+    color: var(--color-green-primary);
+    font-style: italic;
+    margin-bottom: var(--space-4);
+}
+
+.phone-device {
+    background-color: var(--color-text-dark);
+    border-radius: 36px;
+    padding: 10px;
+    margin: 0 auto;
+    max-width: 220px;
+    position: relative;
+}
+
+.phone-notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 24px;
+    background-color: var(--color-text-dark);
+    border-radius: 0 0 12px 12px;
+    z-index: 10;
+}
+
+.phone-content {
+    height: 400px;
+    border-radius: 28px;
+    background-color: var(--color-white);
+    border: none;
+}
+
+.showcase-cta {
+    text-align: center;
+}
+
+.showcase-cta .btn {
+    padding: var(--space-4) var(--space-10);
+}
+
+@media (max-width: 768px) {
+    .showcase-tabs {
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .showcase-tab {
+        padding: var(--space-2) var(--space-4);
+        font-size: var(--fs-xs);
+    }
+
+    .showcase-screens {
+        grid-template-columns: 1fr;
+        gap: var(--space-10);
+    }
+
+    .phone-device {
+        max-width: 200px;
+    }
+
+    .phone-content {
+        height: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    .phone-content {
+        height: 300px;
+    }
+
+    .phone-device {
+        max-width: 180px;
+        padding: 8px;
+        border-radius: 28px;
+    }
+
+    .phone-content {
+        border-radius: 22px;
+    }
+}
